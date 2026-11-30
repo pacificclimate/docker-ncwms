@@ -1,9 +1,5 @@
-FROM tomcat:9-jdk11
-LABEL Maintainer="James Hiebert <hiebert@uvic.ca>"
-
-RUN apt-get update && \
-    apt-get install -y --no-install-recommends unzip && \
-    rm -rf /var/lib/apt/lists/*
+FROM tomcat:9.0.124-jdk11-temurin-noble
+LABEL maintainer="James Hiebert <hiebert@uvic.ca>"
 
 # Add Tomcat User/Group
 ARG RUN_USER=tomcat
@@ -19,16 +15,15 @@ USER ${RUN_USER}
 ADD --chown=tomcat:tomcat \
     https://repo1.maven.org/maven2/org/apache/sis/non-free/sis-embedded-data/1.0/sis-embedded-data-1.0.jar \
     ./sis-embedded-data-1.0.jar
-RUN unzip sis-embedded-data-1.0.jar && \
+RUN jar xf sis-embedded-data-1.0.jar && \
     rm sis-embedded-data-1.0.jar
 # Unpacking the jar creates a *directory* called SIS_DATA containing the dataset.
 # The *env variable* SIS_DATA tells ncWMS where to find it.
 ENV SIS_DATA=/usr/local/tomcat/SIS_DATA
 
-# Download the ncWMS 2.5.1 snapshot (pre-release version).
-# Note ncWMS numbered their release incorrectly: they said 1.5.1 but meant 2.5.1.
+# Download the ncWMS 2.5.2 release.
 ADD --chown=tomcat:tomcat \
-    https://github.com/Reading-eScience-Centre/ncwms/releases/download/1.5.1-SNAPSHOT-dynamic-dataset-fix/ncWMS2.war \
+    https://github.com/Reading-eScience-Centre/ncwms/releases/download/ncwms-2.5.2/ncWMS2.war \
     $CATALINA_HOME/webapps/ncWMS.war
 
 EXPOSE 8080

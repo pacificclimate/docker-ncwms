@@ -5,6 +5,14 @@ to indicate local changes to the Docker image or to supporting infrastructure
 such as the `docker-compose.yaml` or other configuration files. 
 Example: `2.2.5-a` = ncWMS 2.2.5, local release "a".
 
+## 2.5.2-a (unreleased)
+
+- Runs the upstream ncWMS 2.5.2 release, which bundles EDAL 1.5.2.
+- Uses Tomcat 9.0.124 with Temurin Java 11 on Ubuntu Noble. Java now detects
+  cgroup v2 memory limits, so a 10 GiB container can use
+  `-XX:MaxRAMPercentage=70` to set a maximum heap of about 7 GiB.
+- Uses the JDK's `jar` tool to unpack the full EPSG geodetic dataset.
+
 ## 2.5.1-b
 
 This release triggers a correctly tagged Docker image. No changes.

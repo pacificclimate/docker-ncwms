@@ -5,7 +5,7 @@ to indicate local changes to the Docker image or to supporting infrastructure
 such as the `docker-compose.yaml` or other configuration files. 
 Example: `2.2.5-a` = ncWMS 2.2.5, local release "a".
 
-## 2.5.2-a (unreleased)
+## 2.5.2-a
 
 - Runs the upstream ncWMS 2.5.2 release, which bundles EDAL 1.5.2.
 - Uses Tomcat 9.0.124 with Temurin Java 11 on Ubuntu Noble. Java now detects
